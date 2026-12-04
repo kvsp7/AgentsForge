@@ -3,27 +3,12 @@ from langchain_ollama import ChatOllama
 from langchain.tools import tool
 from langchain.messages import HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
-from langchain_core.callbacks import BaseCallbackHandler
 from dotenv import load_dotenv
 from typing import Dict, Any
 from tavily import TavilyClient
 import time
 
 load_dotenv()
-
-from langchain_core.callbacks import BaseCallbackHandler
-import time
-
-
-class TimingCallback(BaseCallbackHandler):
-
-    def on_llm_start(self, serialized, prompts, **kwargs):
-        self.start = time.time()
-        print("\n🧠 LLM START")
-
-    def on_llm_end(self, response, **kwargs):
-        elapsed = time.time() - self.start
-        print(f"🧠 LLM TIME: {elapsed:.2f}s")
 
 tavily_client = TavilyClient()
 
@@ -108,31 +93,28 @@ while True:
 
     query = HumanMessage(content=user_input)
 
-    s = time.time()
-    timing = TimingCallback()
-
+   # s = time.time()
     response = agent.invoke(
         {
             "messages": [query],
         },
         config,
-        callbacks=[timing],
     )
     print(response["messages"][-1].content)
 
-    print("\n===== TRACE =====")
+    # print("\n===== TRACE =====")
 
-    for i, msg in enumerate(response["messages"]):
-        print(f"\nMessage {i}")
-        print("Type:", type(msg).__name__)
+    # for i, msg in enumerate(response["messages"]):
+    #     print(f"\nMessage {i}")
+    #     print("Type:", type(msg).__name__)
 
-        if hasattr(msg, "tool_calls"):
-            print("Tool calls:", msg.tool_calls)
+    #     if hasattr(msg, "tool_calls"):
+    #         print("Tool calls:", msg.tool_calls)
 
-        content = getattr(msg, "content", "")
-        print("Content:", str(content)[:500])
+    #     content = getattr(msg, "content", "")
+    #     print("Content:", str(content)[:500])
 
-    print("=================\n")
+    # print("=================\n")
 
-    print(f"LLM time : {time.time() - s:.2f}s")
+    # print(f"LLM time : {time.time() - s:.2f}s")
 
