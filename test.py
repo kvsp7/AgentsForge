@@ -1,13 +1,8 @@
-from tavily import TavilyClient
-import time
-from dotenv import load_dotenv
+from dataclasses import dataclass
 
-load_dotenv()
+@dataclass
+class M:
+    s : str
+a = M(s="Hi")
 
-start = time.time()
-tc = TavilyClient()
-
-res = tc.search("Chicken soup recipe")
-
-print(res)
-print(f"Tavily time: {time.time() - start:.2f}s")
+print(a.to_dict())
