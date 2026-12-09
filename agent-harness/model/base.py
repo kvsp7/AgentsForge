@@ -1,5 +1,5 @@
 from abc import ABC,abstractmethod
-from response import ModelResponse
+from model.response import ModelResponse
 
 class ModelClient(ABC):
 

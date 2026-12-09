@@ -1,6 +1,6 @@
 import httpx
-from base import ModelClient
-from response import ModelResponse
+from model.base import ModelClient
+from model.response import ModelResponse
 
 class OllamaClient(ModelClient):
     def __init__(self,
